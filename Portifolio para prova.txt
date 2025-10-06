@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfólio - Endrik Souza Alves</title>
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Raleway:wght@300;400;600&display=swap" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- EmailJS -->
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+  <style>
+    :root {
+      --primary-color: #d4af37;
+      --secondary-color: #2e2e2e;
+      --text-color: #f5f5f5;
+      --dark-bg: #1c1c1c;
+    }
+    
+    body {
+      background: var(--dark-bg);
+      font-family: 'Raleway', sans-serif;
+      color: var(--text-color);
+      line-height: 1.6;
+    }
+    
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Cinzel', serif;
+    }
+    
+    /* Navbar */
+    .navbar {
+      background-color: rgba(30, 30, 30, 0.95);
+      border-bottom: 2px solid var(--primary-color);
+    }
+    
+    .navbar-brand {
+      color: var(--primary-color) !important;
+      font-family: 'Cinzel', serif;
+      font-weight: bold;
+    }
+    
+    .nav-link {
+      color: var(--text-color) !important;
+      transition: color 0.3s;
+    }
+    
+    .nav-link:hover {
+      color: var(--primary-color) !important;
+    }
+    
+    /* Hero Section */
+    .hero-section {
+      background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                  url('https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+      background-size: cover;
+      background-position: center;
+      min-height: 80vh;
+      display: flex;
+      align-items: center;
+      padding: 100px 0;
+    }
+    
+    .profile-img {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      border: 4px solid var(--primary-color);
+      object-fit: cover;
+    }
+    
+    /* Sections */
+    .section-title {
+      color: var(--primary-color);
+      font-size: 2rem;
+      margin-bottom: 30px;
+      text-align: center;
+      position: relative;
+    }
+    
+    .section-title:after {
+      content: '';
+      display: block;
+      width: 80px;
+      height: 3px;
+      background: var(--primary-color);
+      margin: 10px auto;
+    }
+    
+    /* Cards */
+    .card-custom {
+      background: var(--secondary-color);
+      border: 2px solid var(--primary-color);
+      border-radius: 10px;
+      transition: transform 0.3s, box-shadow 0.3s;
+      height: 100%;
+    }
+    
+    .card-custom:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+    }
+    
+    .card-custom .card-body {
+      color: var(--text-color);
+    }
+    
+    .card-custom .card-title {
+      color: var(--primary-color);
+    }
+    
+    /* Skills */
+    .skill-item {
+      margin-bottom: 20px;
+    }
+    
+    .skill-name {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 5px;
+    }
+    
+    .skill-bar {
+      height: 10px;
+      background: #444;
+      border-radius: 5px;
+      overflow: hidden;
+    }
+    
+    .skill-level {
+      height: 100%;
+      background: var(--primary-color);
+      border-radius: 5px;
+    }
+    
+    /* Buttons */
+    .btn-rpg {
+      background: #444;
+      border: 2px solid var(--primary-color);
+      color: var(--primary-color);
+      font-weight: bold;
+      transition: 0.3s;
+    }
+    
+    .btn-rpg:hover {
+      background: var(--primary-color);
+      color: #222;
+    }
+    
+    .btn-primary-custom {
+      background-color: var(--primary-color);
+      border-color: var(--primary-color);
+      color: #222;
+      font-weight: bold;
+    }
+    
+    .btn-primary-custom:hover {
+      background-color: #b8941f;
+      border-color: #b8941f;
+      color: #222;
+    }
+    
+    /* Contact Form */
+    .contact-form {
+      background: var(--secondary-color);
+      padding: 30px;
+      border-radius: 10px;
+      border: 2px solid var(--primary-color);
+    }
+    
+    .form-control {
+      background-color: #333;
+      border: 1px solid #555;
+      color: var(--text-color);
+    }
+    
+    .form-control:focus {
+      background-color: #444;
+      border-color: var(--primary-color);
+      color: var(--text-color);
+      box-shadow: 0 0 0 0.25rem rgba(212, 175, 55, 0.25);
+    }
+    
+    /* Footer */
+    footer {
+      background-color: #111;
+      padding: 30px 0;
+      margin-top: 50px;
+      border-top: 2px solid var(--primary-color);
+    }
+    
+    .social-links a {
+      color: var(--text-color);
+      font-size: 1.5rem;
+      margin: 0 10px;
+      transition: color 0.3s;
+    }
+    
+    .social-links a:hover {
+      color: var(--primary-color);
+    }
+    
+    /* Animações */
+    .fade-in {
+      animation: fadeIn 1s;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    
+    .pulse {
+      animation: pulse 0.5s;
+    }
+    
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="#">Endrik Souza Alves</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="#inicio">Início</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#sobre">Sobre</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#habilidades">Habilidades</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#projetos">Projetos</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#contato">Contato</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero-section" id="inicio">
+    <div class="container text-center">
+      <img src="https://via.placeholder.com/200" alt="Endrik Souza Alves" class="profile-img mb-4">
+      <h1 class="display-4 fw-bold">Endrik Souza Alves</h1>
+      <p class="lead">Desenvolvedor em Formação • Estudante de Análise e Desenvolvimento de Sistemas</p>
+      <p class="mb-4">Em busca de experiência e aventuras no mundo profissional</p>
+      <a href="#contato" class="btn btn-primary-custom btn-lg">Entre em Contato</a>
+    </div>
+  </section>
+
+  <!-- Sobre Section -->
+  <section id="sobre" class="py-5">
+    <div class="container">
+      <h2 class="section-title">Sobre Mim</h2>
+      <div class="row">
+        <div class="col-lg-8 mx-auto">
+          <div class="card-custom p-4">
+            <p class="text-center">
+              Sou estudante de Análise e Desenvolvimento de Sistemas com grande interesse em desenvolvimento web e software. 
+              Atualmente estou aprimorando minhas habilidades em HTML, CSS, JavaScript e frameworks modernos.
+            </p>
+            <p class="text-center">
+              Além da área técnica, também me dedico ao desenvolvimento pessoal através de atividades como teatro, 
+              violão e práticas que estimulam a criatividade e a comunicação.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Habilidades Section -->
+  <section id="habilidades" class="py-5 bg-dark">
+    <div class="container">
+      <h2 class="section-title">Habilidades & Tecnologias</h2>
+      <div class="row">
+        <div class="col-md-6">
+          <div class="skill-item">
+            <div class="skill-name">
+              <span>HTML5</span>
+              <span>80%</span>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-level" style="width: 80%"></div>
+            </div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-name">
+              <span>CSS3</span>
+              <span>75%</span>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-level" style="width: 75%"></div>
+            </div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-name">
+              <span>JavaScript</span>
+              <span>70%</span>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-level" style="width: 70%"></div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="skill-item">
+            <div class="skill-name">
+              <span>Bootstrap</span>
+              <span>75%</span>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-level" style="width: 75%"></div>
+            </div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-name">
+              <span>Git/GitHub</span>
+              <span>65%</span>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-level" style="width: 65%"></div>
+            </div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-name">
+              <span>React (em aprendizado)</span>
+              <span>40%</span>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-level" style="width: 40%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projetos Section -->
+  <section id="projetos" class="py-5">
+    <div class="container">
+      <h2 class="section-title">Projetos</h2>
+      <div class="row">
+        <div class="col-md-4 mb-4">
+          <div class="card card-custom">
+            <div class="card-body">
+              <h5 class="card-title">Portfólio Pessoal</h5>
+              <p class="card-text">Site de portfólio desenvolvido com HTML, CSS e JavaScript, com design responsivo e integração com EmailJS.</p>
+              <a href="#" class="btn btn-rpg">Ver Projeto</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 mb-4">
+          <div class="card card-custom">
+            <div class="card-body">
+              <h5 class="card-title">Sistema de Contador</h5>
+              <p class="card-text">Aplicação web interativa com funcionalidades de contador e manipulação dinâmica do DOM.</p>
+              <a href="#" class="btn btn-rpg">Ver Projeto</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 mb-4">
+          <div class="card card-custom">
+            <div class="card-body">
+              <h5 class="card-title">Ficha de Personagem RPG</h5>
+              <p class="card-text">Interface inspirada em RPG para apresentação de informações pessoais de forma criativa.</p>
+              <a href="#" class="btn btn-rpg">Ver Projeto</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contato Section -->
+  <section id="contato" class="py-5 bg-dark">
+    <div class="container">
+      <h2 class="section-title">Entre em Contato</h2>
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <div class="contact-form">
+            <form id="contact-form">
+              <div class="mb-3">
+                <label for="name" class="form-label">Nome</label>
+                <input type="text" class="form-control" id="name" name="name" required>
+                <div class="invalid-feedback">Por favor, insira seu nome.</div>
+              </div>
+              <div class="mb-3">
+                <label for="email" class="form-label">Email</label>
+                <input type="email" class="form-control" id="email" name="email" required>
+                <div class="invalid-feedback">Por favor, insira um email válido.</div>
+              </div>
+              <div class="mb-3">
+                <label for="subject" class="form-label">Assunto</label>
+                <input type="text" class="form-control" id="subject" name="subject" required>
+                <div class="invalid-feedback">Por favor, insira um assunto.</div>
+              </div>
+              <div class="mb-3">
+                <label for="message" class="form-label">Mensagem</label>
+                <textarea class="form-control" id="message" name="message" rows="5" required></textarea>
+                <div class="invalid-feedback">Por favor, insira uma mensagem.</div>
+              </div>
+              <button type="submit" class="btn btn-primary-custom" id="submit-btn">
+                <span id="submit-text">Enviar Mensagem</span>
+                <div id="submit-spinner" class="spinner-border spinner-border-sm d-none" role="status">
+                  <span class="visually-hidden">Enviando...</span>
+                </div>
+              </button>
+            </form>
+            <div id="form-message" class="mt-3"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="text-center">
+    <div class="container">
+      <div class="social-links mb-3">
+        <a href="mailto:endrik.alves20@gmail.com"><i class="fas fa-envelope"></i></a>
+        <a href="https://instagram.com/Endrik.barbos" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a href="https://github.com/endrikalves" target="_blank"><i class="fab fa-github"></i></a>
+        <a href="tel:+5531999276738"><i class="fas fa-phone"></i></a>
+      </div>
+      <p>&copy; 2023 Endrik Souza Alves. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <script>
+    // Inicializar EmailJS
+    (function() {
+      // Substitua pelas suas credenciais do EmailJS
+      emailjs.init("YOUR_PUBLIC_KEY");
+    })();
+
+    // Validação do formulário
+    document.addEventListener('DOMContentLoaded', function() {
+      const form = document.getElementById('contact-form');
+      const inputs = form.querySelectorAll('input, textarea');
+      
+      // Validação em tempo real
+      inputs.forEach(input => {
+        input.addEventListener('blur', function() {
+          validateField(this);
+        });
+        
+        input.addEventListener('input', function() {
+          if (this.classList.contains('is-invalid')) {
+            validateField(this);
+          }
+        });
+      });
+      
+      // Envio do formulário
+      form.addEventListener('submit', function(event) {
+        event.preventDefault();
+        
+        // Validar todos os campos
+        let isValid = true;
+        inputs.forEach(input => {
+          if (!validateField(input)) {
+            isValid = false;
+          }
+        });
+        
+        if (isValid) {
+          sendEmail();
+        }
+      });
+    });
+    
+    // Função para validar campo individual
+    function validateField(field) {
+      const value = field.value.trim();
+      let isValid = true;
+      
+      // Limpar estados anteriores
+      field.classList.remove('is-invalid', 'is-valid');
+      
+      // Validações específicas por tipo de campo
+      if (field.type === 'email') {
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        isValid = emailRegex.test(value);
+      } else {
+        isValid = value !== '';
+      }
+      
+      // Aplicar classes de validação
+      if (isValid) {
+        field.classList.add('is-valid');
+      } else {
+        field.classList.add('is-invalid');
+      }
+      
+      return isValid;
+    }
+    
+    // Função para enviar email
+    function sendEmail() {
+      const submitBtn = document.getElementById('submit-btn');
+      const submitText = document.getElementById('submit-text');
+      const submitSpinner = document.getElementById('submit-spinner');
+      const formMessage = document.getElementById('form-message');
+      
+      // Mostrar indicador de carregamento
+      submitText.textContent = 'Enviando...';
+      submitSpinner.classList.remove('d-none');
+      submitBtn.disabled = true;
+      
+      // Coletar dados do formulário
+      const formData = {
+        name: document.getElementById('name').value,
+        email: document.getElementById('email').value,
+        subject: document.getElementById('subject').value,
+        message: document.getElementById('message').value
+      };
+      
+      // Enviar email via EmailJS
+      emailjs.send('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ID', formData)
+        .then(function(response) {
+          // Sucesso
+          formMessage.innerHTML = `
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+              <i class="fas fa-check-circle me-2"></i>
+              Mensagem enviada com sucesso! Entrarei em contato em breve.
+              <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+          `;
+          
+          // Limpar formulário
+          document.getElementById('contact-form').reset();
+          
+          // Remover classes de validação
+          const inputs = document.querySelectorAll('input, textarea');
+          inputs.forEach(input => {
+            input.classList.remove('is-valid');
+          });
+          
+          // Efeito visual
+          formMessage.classList.add('fade-in');
+        })
+        .catch(function(error) {
+          // Erro
+          formMessage.innerHTML = `
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+              <i class="fas fa-exclamation-triangle me-2"></i>
+              Erro ao enviar mensagem. Tente novamente mais tarde.
+              <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+          `;
+          
+          console.error('Erro EmailJS:', error);
+        })
+        .finally(function() {
+          // Restaurar botão
+          submitText.textContent = 'Enviar Mensagem';
+          submitSpinner.classList.add('d-none');
+          submitBtn.disabled = false;
+          
+          // Rolar para a mensagem
+          formMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+    }
+    
+    // Navegação suave
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        
+        const targetId = this.getAttribute('href');
+        if (targetId === '#') return;
+        
+        const targetElement = document.querySelector(targetId);
+        if (targetElement) {
+          window.scrollTo({
+            top: targetElement.offsetTop - 80,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
